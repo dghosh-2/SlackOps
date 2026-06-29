@@ -1,0 +1,21 @@
+{
+  "name": "slackops-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SlackOps Agent - a Slack-integrated agentic assistant (Slack Bolt + LangGraph + FAISS RAG + Notion) with a live metrics dashboard.",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "postinstall": "bash scripts/setup.sh",
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "cd backend && .venv/bin/python -m uvicorn app.main:app --reload --port ${API_PORT:-8000}",
+    "dev:web": "cd frontend && npm run dev",
+    "ingest": "cd backend && .venv/bin/python -m app.rag.ingest",
+    "build": "cd frontend && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

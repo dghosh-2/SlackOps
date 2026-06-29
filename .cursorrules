@@ -1,0 +1,42 @@
+# SlackOps Agent - Cursor project rules
+
+These rules apply to all AI-assisted edits in this repository. Keep them in mind
+before proposing changes.
+
+## Project shape
+- Monorepo with two halves orchestrated by the root `package.json`:
+  - `backend/` - Python 3.9+ (Slack Bolt, LangGraph, FAISS RAG, Notion, FastAPI).
+  - `frontend/` - Vite + React + TypeScript + Tailwind metrics dashboard.
+- The whole stack starts with `npm run dev` (runs the API and the web app via `concurrently`).
+
+## Python conventions (backend)
+- Target Python 3.9+. Always start modules with `from __future__ import annotations`
+  so modern type hints (e.g. `list[str]`, `str | None`) work on 3.9.
+- Use `async def` for anything touching Slack, OpenAI, Notion, or the network.
+  NEVER block the event loop inside an async Bolt handler (no `time.sleep`,
+  no sync HTTP). Offload CPU/sync-only work with `asyncio.to_thread` if needed.
+- Configuration lives ONLY in `app/config.py` (pydantic-settings). Never read
+  `os.environ` directly elsewhere; import `get_settings()`.
+- Fail fast: required credentials are validated at startup. Do not add silent
+  fallbacks or mock modes - if a key is missing, raise a clear error.
+- Keep business logic out of Slack listeners. Listeners adapt Slack events into
+  the LangGraph agent and post results back; the agent owns the logic.
+- All persistence goes through `app/db/repository.py`. Don't scatter raw SQL.
+
+## Frontend conventions
+- Visual language: dark (blue/black), minimal, technical.
+- NO rounded corners anywhere. Tailwind `borderRadius` is globally set to `0`;
+  never add `rounded-*` classes or inline `border-radius`.
+- Fonts: `Space Grotesk` for headings/UI, `JetBrains Mono` for data/labels/numbers.
+- Borders are thin, solid, low-contrast (e.g. `border border-edge`).
+- The dashboard is read-only: it polls the backend `/api/*` endpoints. Handle the
+  empty/zero state gracefully (no data until the bot processes messages).
+
+## Security
+- NEVER commit `.env` or real secrets. Only `.env.example` holds placeholders.
+- Do not log full message bodies or tokens. Log categories, ids, and metrics.
+
+## When changing the agent
+- The graph is `triage -> retrieve -> act -> draft -> log` (see `app/agent/graph.py`).
+- `noise` messages short-circuit to `log` (no reply, no tool calls).
+- New tools go in `app/agent/tools.py` and must be registered with the act node.

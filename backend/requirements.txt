@@ -1,0 +1,35 @@
+# SlackOps Agent - backend dependencies
+# Lower-bound pins: known-good floors that resolve to the latest compatible
+# release at install time. Tested against Python 3.9+.
+
+# --- Web / server ---
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# --- Config / validation ---
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+python-dotenv>=1.0.0
+
+# --- Slack ---
+slack-bolt>=1.18.0
+aiohttp>=3.9.0
+
+# --- LangGraph / LangChain (agent + RAG) ---
+langgraph>=0.2.0
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-openai>=0.1.7
+langchain-community>=0.2.0
+langchain-text-splitters>=0.2.0
+
+# --- LLM + vector store ---
+openai>=1.30.0
+faiss-cpu>=1.7.4
+tiktoken>=0.6.0
+
+# --- Integrations ---
+notion-client>=2.2.0
+
+# --- Persistence ---
+SQLAlchemy>=2.0.25

@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: theme("colors.bg");
+    color: theme("colors.ink");
+    font-family: theme("fontFamily.sans");
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle technical grid backdrop. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+        theme("colors.edge") 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, theme("colors.edge") 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.25;
+    mask-image: radial-gradient(circle at 50% 0%, black, transparent 80%);
+  }
+}
+
+@layer utilities {
+  .mono {
+    font-family: theme("fontFamily.mono");
+  }
+  .tracking-tech {
+    letter-spacing: 0.12em;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: theme("colors.bg");
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.edge");
+}
